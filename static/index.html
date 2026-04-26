@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Package Dimension Estimator</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f9f9f9;
+      padding: 40px;
+      text-align: center;
+    }
+
+    h2 {
+      color: #333;
+      margin-bottom: 30px;
+    }
+
+    form {
+      display: inline-block;
+      background: #fff;
+      padding: 20px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    label.upload-label {
+      display: inline-block;
+      background-color: #007bff;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      margin-bottom: 20px;
+      transition: background-color 0.3s ease;
+    }
+
+    label.upload-label:hover {
+      background-color: #0056b3;
+    }
+
+    button {
+      background-color: #28a745;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #218838;
+    }
+
+    pre#result {
+      text-align: left;
+      background: #fff;
+      padding: 20px;
+      margin-top: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <h2>Estimate Package Dimensions</h2>
+
+  <form id="upload-form" enctype="multipart/form-data">
+    <label for="file-input" class="upload-label">📷 Choose or Capture Image</label>
+    <input 
+      id="file-input"
+      type="file"
+      name="file"
+      accept="image/*"
+      capture="environment"
+      required
+    />
+    <br />
+    <button type="submit">Analyze</button>
+  </form>
+
+  <pre id="result"></pre>
+
+  <script>
+    const form = document.getElementById("upload-form");
+    const result = document.getElementById("result");
+    const fileInput = document.getElementById("file-input");
+
+    // Automatically update label text when a file is selected
+    fileInput.addEventListener("change", function () {
+      if (this.files.length > 0) {
+        document.querySelector("label.upload-label").textContent = "📷 " + this.files[0].name;
+      }
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);
+      result.textContent = "Uploading and analyzing...";
+      const res = await fetch("/analyze", {
+        method: "POST",
+        body: formData
+      });
+      const data = await res.json();
+      result.textContent = JSON.stringify(data, null, 2);
+    });
+  </script>
+</body>
+</html>

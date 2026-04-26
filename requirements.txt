@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+opencv-python
+numpy
+pydantic
+pytesseract
+Pillow
+openai
+python-dotenv
